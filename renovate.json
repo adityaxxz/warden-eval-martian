@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "forkProcessing": "enabled",
+  "dependencyDashboard": false,
+  "baseBranches": [
+    "eval-base"
+  ],
+  "packageRules": [
+    {
+      "description": "Warden eval repo (D-47): only the @notionhq/client upgrade the maintainer made upstream",
+      "matchPackageNames": [
+        "*"
+      ],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": [
+        "@notionhq/client"
+      ],
+      "enabled": true,
+      "allowedVersions": "2.2.15",
+      "automerge": false,
+      "description": "The exact version the upstream maintainer upgraded to (2.2.15), so the case matches their fix"
+    }
+  ]
+}
