@@ -8,6 +8,7 @@ export type BlockWithoutChildren = Exclude<
   })['paragraph']['children'],
   undefined
 >[number];
+export type TableRowBlock = Extract<Block, {type?: 'table_row'}>;
 export type RichText = (Block & {
   type: 'paragraph';
 })['paragraph']['rich_text'][number];
@@ -155,10 +156,7 @@ export function toDo(
   };
 }
 
-export function table(
-  children: BlockWithoutChildren[],
-  tableWidth: number
-): Block {
+export function table(children: TableRowBlock[], tableWidth: number): Block {
   return {
     object: 'block',
     type: 'table',
@@ -170,7 +168,7 @@ export function table(
   };
 }
 
-export function tableRow(cells: RichText[][] = []): BlockWithoutChildren {
+export function tableRow(cells: RichText[][] = []): TableRowBlock {
   return {
     object: 'block',
     type: 'table_row',
@@ -182,6 +180,7 @@ export function tableRow(cells: RichText[][] = []): BlockWithoutChildren {
 
 export function equation(value: string): Block {
   return {
+    object: 'block',
     type: 'equation',
     equation: {
       expression: value,

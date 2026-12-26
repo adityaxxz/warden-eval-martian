@@ -195,7 +195,7 @@ function parseTableCell(node: md.TableCell): notion.RichText[][] {
   return [node.children.flatMap(child => parseInline(child))];
 }
 
-function parseTableRow(node: md.TableRow): notion.BlockWithoutChildren[] {
+function parseTableRow(node: md.TableRow): notion.TableRowBlock[] {
   const tableCells = node.children.flatMap(child => parseTableCell(child));
   return [notion.tableRow(tableCells)];
 }
